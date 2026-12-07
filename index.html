@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1424">
+  <meta name="description" content="THEKANADE — aktor głosowy, reżyser i producent audio.">
+  <title>THEKANADE — Aktor głosowy i produkcja audio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0b1424;
+      --navy-2: #101f36;
+      --blue: #3976c8;
+      --blue-light: #79a9ec;
+      --gold: #c9a85d;
+      --gold-light: #e6cf91;
+      --white: #f7f8fb;
+      --muted: #aab6c8;
+      --line: rgba(215,226,242,.13);
+      --panel: rgba(255,255,255,.045);
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--white); background: var(--navy);
+      font-family: "DM Sans", sans-serif; line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11,20,36,.88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { font: 800 1.2rem "Manrope", sans-serif; letter-spacing: .16em; }
+    .brand span { color: var(--gold); }
+    .navlinks { display:flex; gap:28px; align-items:center; color:var(--muted); font-size:.88rem; }
+    .navlinks a:hover { color:var(--white); }
+    .nav-cta { color:var(--gold-light)!important; border:1px solid rgba(201,168,93,.45); padding:9px 15px; border-radius:999px; }
+    .menu-btn { display:none; border:1px solid var(--line); background:transparent; color:white; border-radius:10px; padding:9px 12px; font:inherit; }
+    .hero {
+      min-height: 650px; display:grid; align-items:center; position:relative; overflow:hidden;
+      background: radial-gradient(ellipse at 82% 30%, rgba(57,118,200,.22), transparent 38%),
+                  radial-gradient(ellipse at 15% 85%, rgba(201,168,93,.10), transparent 32%);
+    }
+    .hero:after {
+      content:""; position:absolute; width:560px; height:560px; right:-160px; top:45px;
+      border:1px solid rgba(121,169,236,.14); border-radius:50%;
+      box-shadow:0 0 0 45px rgba(121,169,236,.025), 0 0 0 95px rgba(121,169,236,.018);
+      pointer-events:none;
+    }
+    .hero-inner { position:relative; z-index:1; padding:100px 0 110px; max-width:790px; }
+    .eyebrow { color:var(--gold-light); font-size:.75rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { font:800 clamp(3.2rem, 8vw, 6.7rem)/.98 "Manrope",sans-serif; letter-spacing:-.075em; margin:22px 0 22px; }
+    h1 .accent { color:var(--gold); }
+    .hero-sub { color:#d5deeb; font-size:clamp(1.05rem,2vw,1.3rem); max-width:590px; margin-bottom:34px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:13px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:13px 20px; border-radius:8px; font-weight:700; font-size:.9rem; transition:.2s ease; }
+    .btn-primary { background:var(--gold); color:#111a29; }
+    .btn-primary:hover { background:var(--gold-light); transform:translateY(-2px); }
+    .btn-ghost { border:1px solid rgba(215,226,242,.28); color:var(--white); }
+    .btn-ghost:hover { border-color:var(--blue-light); background:rgba(57,118,200,.12); }
+    .hero-note { margin-top:54px; color:var(--muted); font-size:.82rem; display:flex; align-items:center; gap:12px; }
+    .hero-note:before { content:""; width:34px; height:1px; background:var(--gold); }
+    section { padding:100px 0; }
+    .section-kicker { color:var(--gold); font-size:.72rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; margin-bottom:12px; }
+    .section-title { font:750 clamp(2rem,4vw,3.2rem)/1.12 "Manrope",sans-serif; letter-spacing:-.055em; margin-bottom:18px; }
+    .section-intro { color:var(--muted); max-width:650px; margin-bottom:42px; }
+    .reel-section { background:linear-gradient(120deg, #10213b, #0d192d); border-block:1px solid var(--line); }
+    .reel-card {
+      display:flex; align-items:center; justify-content:space-between; gap:28px; padding:30px;
+      border:1px solid rgba(121,169,236,.25); border-radius:14px; background:rgba(7,15,28,.45);
+    }
+    .reel-copy h3 { font:700 1.3rem "Manrope",sans-serif; margin-bottom:6px; }
+    .reel-copy p { color:var(--muted); margin:0; font-size:.9rem; }
+    .reel-placeholder { color:var(--gold-light); font-size:.78rem; border:1px dashed rgba(201,168,93,.45); border-radius:8px; padding:12px 15px; white-space:nowrap; }
+    .sample-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:22px; }
+    .sample-card { padding:19px 20px 14px; border:1px solid rgba(121,169,236,.22); border-radius:12px; background:rgba(7,15,28,.48); min-width:0; }
+    .sample-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
+    .sample-heading strong { font:700 .94rem "Manrope",sans-serif; }
+    .sample-heading span { color:var(--gold); font-size:.68rem; letter-spacing:.12em; white-space:nowrap; }
+    .player { display:flex; align-items:center; gap:14px; padding:12px 14px; border-radius:10px; background:rgba(255,255,255,.035); border:1px solid rgba(121,169,236,.14); }
+    .play-btn { flex:none; width:44px; height:44px; display:grid; place-items:center; border:0; border-radius:50%; background:var(--gold); color:#111a29; cursor:pointer; transition:.2s ease; }
+    .play-btn:hover { background:var(--gold-light); transform:scale(1.06); }
+    .play-btn:focus-visible { outline:2px solid var(--blue-light); outline-offset:3px; }
+    .play-btn svg { width:18px; height:18px; }
+    .play-btn .icon-pause { display:none; }
+    .sample-card.playing .play-btn .icon-play { display:none; }
+    .sample-card.playing .play-btn .icon-pause { display:block; }
+    .sample-card.playing { border-color:rgba(201,168,93,.5); }
+    .seek { --p:0%; flex:1; min-width:0; height:6px; margin:0; appearance:none; -webkit-appearance:none; border-radius:999px; cursor:pointer;
+      background:linear-gradient(to right, var(--gold) var(--p), rgba(215,226,242,.16) var(--p)); }
+    .seek::-webkit-slider-thumb { -webkit-appearance:none; width:14px; height:14px; border-radius:50%; background:var(--gold-light); border:0; box-shadow:0 0 0 3px rgba(201,168,93,.25); }
+    .seek::-moz-range-thumb { width:14px; height:14px; border-radius:50%; background:var(--gold-light); border:0; box-shadow:0 0 0 3px rgba(201,168,93,.25); }
+    .seek:focus-visible { outline:2px solid var(--blue-light); outline-offset:4px; }
+    .time { flex:none; color:var(--muted); font-size:.76rem; font-variant-numeric:tabular-nums; min-width:76px; text-align:right; }
+    .projects-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .project {
+      padding:28px; min-height:250px; display:flex; flex-direction:column; justify-content:space-between;
+      background:linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.018));
+      border:1px solid var(--line); border-radius:14px; transition:.25s ease;
+    }
+    .project:hover { transform:translateY(-4px); border-color:rgba(121,169,236,.45); }
+    .project-top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .project-number { color:var(--gold); font:700 .8rem "Manrope",sans-serif; letter-spacing:.12em; }
+    .tag { color:#bcd3f5; background:rgba(57,118,200,.14); border:1px solid rgba(121,169,236,.2); padding:5px 10px; border-radius:999px; font-size:.7rem; }
+    .project h3 { font:750 1.55rem "Manrope",sans-serif; letter-spacing:-.035em; margin:30px 0 8px; }
+    .project p { color:var(--muted); font-size:.9rem; margin-bottom:0; max-width:460px; }
+    .project-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:28px; color:var(--gold-light); font-size:.8rem; }
+    .project-foot .pending { color:#8e9bb0; }
+    .project-links { display:flex; flex-wrap:wrap; gap:9px; margin-top:22px; }
+    .project-link { display:inline-flex; align-items:center; gap:7px; padding:8px 12px; border:1px solid rgba(121,169,236,.28); border-radius:7px; color:#dce9fb; font-size:.78rem; font-weight:700; transition:.2s ease; }
+    .project-link:hover { border-color:var(--gold); color:var(--gold-light); background:rgba(201,168,93,.07); }
+    .project-link.disabled { color:#8491a5; border-style:dashed; cursor:default; }
+    .project-wide { grid-column:1 / -1; min-height:0; }
+    .project-wide p { max-width:none; }
+    .archetypes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:22px; }
+    .archetype { padding:16px 18px; border:1px solid rgba(121,169,236,.22); border-left:2px solid var(--gold); border-radius:10px; background:rgba(7,15,28,.35); }
+    .archetype strong { display:block; font:700 .95rem "Manrope",sans-serif; margin-bottom:5px; }
+    .archetype span { color:var(--muted); font-size:.82rem; line-height:1.55; }
+    .voice-folder-link { display:inline-flex; align-items:center; gap:9px; margin-top:20px; color:var(--gold-light); font-weight:700; font-size:.88rem; border-bottom:1px solid rgba(201,168,93,.45); padding-bottom:5px; }
+    .about-section { background:#0e1a2c; }
+    .about-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:70px; align-items:start; }
+    .about-text { color:#c1cada; max-width:650px; }
+    .about-text p:last-child { margin-bottom:0; }
+    .focus-card { border:1px solid var(--line); background:var(--panel); border-radius:14px; padding:25px; }
+    .focus-card h3 { font:700 1rem "Manrope",sans-serif; margin-bottom:18px; }
+    .focus-item { display:flex; align-items:center; gap:13px; padding:13px 0; border-top:1px solid var(--line); }
+    .focus-icon { width:34px; height:34px; display:grid; place-items:center; border-radius:9px; color:var(--gold-light); background:rgba(201,168,93,.11); font-size:.95rem; }
+    .focus-item strong { display:block; font-size:.9rem; }
+    .focus-item small { color:var(--muted); font-size:.77rem; }
+    .contact-section { text-align:center; background:radial-gradient(ellipse at 50% 100%, rgba(57,118,200,.16), transparent 55%); }
+    .contact-section .section-intro { margin-inline:auto; }
+    .contact-panel { border:1px solid rgba(201,168,93,.28); border-radius:16px; padding:42px 24px; background:rgba(255,255,255,.035); }
+    .contact-panel h2 { font:750 clamp(2rem,4vw,3rem) "Manrope",sans-serif; letter-spacing:-.05em; margin-bottom:12px; }
+    .contact-panel p { color:var(--muted); margin-bottom:25px; }
+    .socials { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:22px; }
+    .social-link { display:inline-flex; align-items:center; gap:9px; padding:11px 18px; border:1px solid rgba(121,169,236,.3); border-radius:8px; color:#dce9fb; font-weight:700; font-size:.88rem; transition:.2s ease; }
+    button.social-link { background:transparent; font-family:inherit; cursor:pointer; }
+    .social-link svg { width:18px; height:18px; color:var(--gold); }
+    .social-link:hover { border-color:var(--gold); color:var(--gold-light); background:rgba(201,168,93,.07); }
+    .footer-socials { display:flex; gap:16px; }
+    .footer-socials a:hover { color:var(--gold-light); }
+    footer { border-top:1px solid var(--line); padding:25px 0; color:#8391a7; font-size:.78rem; }
+    .footer-inner { display:flex; justify-content:space-between; gap:18px; align-items:center; }
+    .footer-brand { color:var(--white); font:800 .9rem "Manrope",sans-serif; letter-spacing:.14em; }
+    .footer-brand span { color:var(--gold); }
+    @media (max-width:760px) {
+      .wrap { width:min(var(--max), calc(100% - 36px)); }
+      .nav { min-height:68px; }
+      .menu-btn { display:block; }
+      .navlinks { display:none; position:absolute; top:68px; left:0; right:0; padding:18px 24px 22px; background:#0b1424; border-bottom:1px solid var(--line); flex-direction:column; align-items:stretch; gap:16px; }
+      .navlinks.open { display:flex; }
+      .nav-cta { text-align:center; }
+      .hero { min-height:580px; }
+      .hero-inner { padding:85px 0 90px; }
+      .hero:after { width:360px; height:360px; right:-210px; top:80px; }
+      section { padding:76px 0; }
+      .reel-card { align-items:flex-start; flex-direction:column; padding:24px; }
+      .sample-grid { grid-template-columns:1fr; }
+      .projects-grid, .about-grid { grid-template-columns:1fr; }
+      .about-grid { gap:32px; }
+      .project { min-height:220px; }
+      .archetypes { grid-template-columns:1fr; }
+      .footer-inner { flex-direction:column; align-items:flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) { html {scroll-behavior:auto} *,*:before,*:after {transition:none!important} }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="THEKANADE – strona główna">THEKANADE<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navlinks">Menu</button>
+      <nav class="navlinks" id="navlinks" aria-label="Nawigacja główna">
+        <a href="#about">O mnie</a>
+        <a href="#projects">Projekty</a>
+        <a href="#expertise">Specjalizacje</a>
+        <a class="nav-cta" href="#contact">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap">
+        <div class="hero-inner">
+          <div class="eyebrow">Aktor głosowy · Reżyser · Producent audio</div>
+          <h1>THE<span class="accent">KANADE</span></h1>
+          <p class="hero-sub"></p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Zobacz moje prace <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="#contact">Kontakt</a>
+          </div>
+          <div class="hero-note">Skupiam się przede wszystkim na aktorstwie głosowym i kreowaniu postaci.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reel-section" id="reel">
+      <div class="wrap">
+        <div class="section-kicker">Posłuchaj</div>
+        <h2 class="section-title">Demo głosowe</h2>
+        <p class="section-intro">Zbiór próbek głosu zebranych w jednym miejscu.</p>
+        <div class="reel-copy">
+          <h3>THEKANADE — Próbki głosu</h3>
+          <p>Aktorstwo postaciowe · Dubbing · Interpretacja głosowa</p>
+        </div>
+        <div class="sample-grid">
+          <article class="sample-card" data-src="1.mp3" data-title="Próbka głosu 01"></article>
+          <article class="sample-card" data-src="2.mp3" data-title="Próbka głosu 02"></article>
+          <article class="sample-card" data-src="3.mp3" data-title="Próbka głosu 03"></article>
+          <article class="sample-card" data-src="4.mp3" data-title="Próbka głosu 04"></article>
+          <article class="sample-card" data-src="5.mp3" data-title="Próbka głosu 05"></article>
+          <article class="sample-card" data-src="6.mp3" data-title="Próbka głosu 06"></article>
+          <article class="sample-card" data-src="7.mp3" data-title="Próbka głosu 07"></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-kicker">Wybrane prace</div>
+        <h2 class="section-title">Projekty i role</h2>
+        <p class="section-intro">Wybrane projekty dubbingowe i aktorskie. Otwórz dostępne nagrania poniżej, aby zobaczyć efekty pracy.</p>
+        <div class="projects-grid">
+          <article class="project">
+            <div>
+              <div class="project-top"><span class="project-number">01 / DUBBING</span><span class="tag">Dostępne odcinki 0–2</span></div>
+              <h3>Fate Abridged</h3>
+              <p>Wspólna produkcja dubbingowa w formie abridged z udziałem obsady aktorów głosowych. TheKanade bierze w niej udział jako aktor głosowy. Odcinek 3 jest obecnie w produkcji.</p>
+              <div class="project-links">
+                <a class="project-link" href="https://drive.google.com/file/d/14Y8hDXBBJui3DwsS3rcflLZF_SoFw7kO/view?usp=sharing" target="_blank" rel="noopener noreferrer">Odcinek 0 ↗</a>
+                <a class="project-link" href="https://drive.google.com/file/d/1dL9EElLtcq6H0pMXlEAW_P9P7LwxzE7F/view?usp=sharing" target="_blank" rel="noopener noreferrer">Odcinek 1 ↗</a>
+                <a class="project-link" href="https://drive.google.com/file/d/1nYk1JJgpsK5N7FI5eyLZbhG8PYgEkM9y/view?usp=sharing" target="_blank" rel="noopener noreferrer">Odcinek 2 ↗</a>
+                <span class="project-link disabled">Odcinek 3 · W produkcji</span>
+              </div>
+            </div>
+            <div class="project-foot"><span>Obsada zespołowa · Aktorstwo głosowe</span><span class="pending">Opublikowane odcinki: 3</span></div>
+          </article>
+          <article class="project">
+            <div>
+              <div class="project-top"><span class="project-number">02 / WYBRANE PRACE</span><span class="tag">Krótkie projekty</span></div>
+              <h3>Pozostałe projekty</h3>
+              <p>Mniejsze współprace, pojedyncze sceny i inne wybrane role głosowe.</p>
+              <div class="project-links">
+                <a class="project-link" href="https://www.youtube.com/watch?v=YmwC2gZhAuI" target="_blank" rel="noopener noreferrer">Lyney · Genshin Impact ↗</a>
+              </div>
+            </div>
+            <div class="project-foot"><span>Aktorstwo głosowe</span><span class="pending">Więcej wkrótce</span></div>
+          </article>
+          <article class="project project-wide">
+            <div>
+              <div class="project-top"><span class="project-number">03 / KREACJA POSTACI</span><span class="tag">Młodzi mężczyźni</span></div>
+              <h3>Archetypy głosowe</h3>
+              <p>Typy postaci, w których mój głos sprawdza się najlepiej.</p>
+              <div class="archetypes">
+                <div class="archetype"><strong>Młody protagonista</strong><span>Klasyczny głos głównego bohatera anime: szczery, emocjonalny i pełen energii.</span></div>
+                <div class="archetype"><strong>Młody antagonista</strong><span>Wciąż młode brzmienie, ale chłodne, charyzmatyczne i wyrachowane — z wyraźnie złowrogim wydźwiękiem.</span></div>
+                <div class="archetype"><strong>Uroczy, lekki młodzieniec</strong><span>Delikatny, elegancki i zawadiacki ton — chłopięcy wdzięk z nutą tajemnicy.</span></div>
+              </div>
+            </div>
+            <div class="project-foot"><span>Aktorstwo głosowe</span><span class="pending">Zakres głosu</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="wrap about-grid">
+        <div>
+          <div class="section-kicker">Kilka słów o mnie</div>
+          <h2 class="section-title">Przede wszystkim gra aktorska.</h2>
+          <div class="about-text">
+            <p>Jestem TheKanade — aktor głosowy skupiony na wyrazistych kreacjach postaci, dubbingu i opowiadaniu historii dźwiękiem.</p>
+            <p>Oprócz aktorstwa zajmuję się reżyserią głosu, montażem audio i produkcją dźwięku. Doświadczenie po obu stronach procesu nagraniowego pozwala mi dbać zarówno o samą grę aktorską, jak i o brzmienie efektu końcowego.</p>
+            <p>Zawsze chętnie podejmuję wartościowe współprace i nowe okazje, by ożywiać kolejne postacie.</p>
+          </div>
+        </div>
+        <aside class="focus-card" id="expertise">
+          <h3>Obszary specjalizacji</h3>
+          <div class="focus-item"><span class="focus-icon">✦</span><div><strong>Aktorstwo głosowe</strong><small>Główny obszar · Dubbing · Kreacja postaci</small></div></div>
+          <div class="focus-item"><span class="focus-icon">◈</span><div><strong>Reżyseria głosu</strong><small>Prowadzenie aktorów · Interpretacja postaci</small></div></div>
+          <div class="focus-item"><span class="focus-icon">♫</span><div><strong>Produkcja dźwięku</strong><small>Sound design · Miks · Postprodukcja</small></div></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div class="section-kicker">Chcesz nawiązać współpracę?</div>
+          <h2>Masz pomysł na projekt?</h2>
+          <p>W sprawie castingów, współpracy i zapytań zawodowych — śmiało napisz.</p>
+          <a class="btn btn-primary" href="mailto:xezi.xz11@gmail.com">Napisz do THEKANADE <span aria-hidden="true">↗</span></a>
+          <div class="socials">
+            <a class="social-link" href="https://www.youtube.com/@thekanade" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#0b1424"/></svg>
+              YouTube
+            </a>
+            <a class="social-link" href="https://www.tiktok.com/@emperorkanade" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3c.4 2.3 1.9 3.9 4 4.2v3.1c-1.5 0-2.9-.5-4-1.3V15a6 6 0 1 1-6-6v3.2a2.8 2.8 0 1 0 2.8 2.8V3H16z" fill="currentColor"/></svg>
+              TikTok
+            </a>
+            <button class="social-link" type="button" id="discordBtn" data-user="najsilniejszy" title="Kliknij, aby skopiować nazwę użytkownika">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="currentColor"/><circle cx="9" cy="11.5" r="1.4" fill="#0b1424"/><circle cx="15" cy="11.5" r="1.4" fill="#0b1424"/></svg>
+              <span id="discordLabel">Discord: najsilniejszy</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="footer-brand">THEKANADE<span>.</span></div>
+      <div class="footer-socials">
+        <a href="https://www.youtube.com/@thekanade" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.tiktok.com/@emperorkanade" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+      <div>© <span id="year"></span> THEKANADE</div>
+    </div>
+  </footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navlinks = document.getElementById('navlinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navlinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navlinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Odtwarzacz próbek głosu
+    const fmt = s => {
+      if (!isFinite(s)) return '0:00';
+      const m = Math.floor(s / 60), r = Math.floor(s % 60);
+      return m + ':' + String(r).padStart(2, '0');
+    };
+    const players = [];
+    document.querySelectorAll('.sample-card[data-src]').forEach(card => {
+      const title = card.dataset.title;
+      card.innerHTML = `
+        <div class="sample-heading"><strong></strong><span>THEKANADE</span></div>
+        <div class="player">
+          <button class="play-btn" type="button" aria-label="Odtwórz: ${title}">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+          </button>
+          <input class="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Przewiń: ${title}">
+          <span class="time">0:00 / 0:00</span>
+        </div>`;
+      card.querySelector('strong').textContent = title;
+      const audio = new Audio();
+      audio.preload = 'metadata';
+      audio.src = card.dataset.src;
+      const btn = card.querySelector('.play-btn');
+      const seek = card.querySelector('.seek');
+      const time = card.querySelector('.time');
+      const update = () => {
+        const p = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+        seek.value = p;
+        seek.style.setProperty('--p', p + '%');
+        time.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+      };
+      audio.addEventListener('loadedmetadata', update);
+      audio.addEventListener('timeupdate', update);
+      audio.addEventListener('play', () => {
+        players.forEach(o => { if (o !== audio) o.pause(); });
+        card.classList.add('playing');
+        btn.setAttribute('aria-label', 'Pauza: ' + title);
+      });
+      audio.addEventListener('pause', () => {
+        card.classList.remove('playing');
+        btn.setAttribute('aria-label', 'Odtwórz: ' + title);
+      });
+      audio.addEventListener('ended', () => { audio.currentTime = 0; update(); });
+      btn.addEventListener('click', () => { audio.paused ? audio.play() : audio.pause(); });
+      seek.addEventListener('input', () => {
+        if (audio.duration) audio.currentTime = (seek.value / 100) * audio.duration;
+        seek.style.setProperty('--p', seek.value + '%');
+      });
+      players.push(audio);
+    });
+
+    const discordBtn = document.getElementById('discordBtn');
+    const discordLabel = document.getElementById('discordLabel');
+    discordBtn.addEventListener('click', async () => {
+      const user = discordBtn.dataset.user;
+      try {
+        await navigator.clipboard.writeText(user);
+        discordLabel.textContent = 'Skopiowano: ' + user;
+      } catch (e) {
+        discordLabel.textContent = 'Discord: ' + user;
+      }
+      setTimeout(() => { discordLabel.textContent = 'Discord: ' + user; }, 2000);
+    });
+  </script>
+</body>
+</html>
